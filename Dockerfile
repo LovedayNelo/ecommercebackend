@@ -10,9 +10,11 @@ ENV NODE_ENV=production
 EXPOSE 3000
 CMD ["node", "src/index.js"]
 
-FROM base AS development
+FROM node:22-alpine AS development
 RUN npm install
 COPY . .
+COPY docker-entrypoint.dev.sh /docker-entrypoint.dev.sh
+RUN chmod +x /docker-entrypoint.dev.sh
 ENV NODE_ENV=development
 EXPOSE 3000
-CMD ["node", "--watch", "src/index.js"]
+ENTRYPOINT ["/docker-entrypoint.dev.sh"]

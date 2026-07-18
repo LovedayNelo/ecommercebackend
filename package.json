@@ -10,7 +10,13 @@
     "seed": "NODE_ENV=development node src/seed.js",
     "seed:staging": "NODE_ENV=staging node src/seed.js",
     "test": "mocha test/**/*.test.js --exit",
-    "test:watch": "mocha test/**/*.test.js --watch"
+    "test:watch": "mocha test/**/*.test.js --watch",
+    "docker:dev": "docker compose -f docker-compose.dev.yml up -d --wait",
+    "docker:dev:stop": "docker compose -f docker-compose.dev.yml down",
+    "perf:smoke": "docker compose -f docker-compose.dev.yml --profile perf run --rm k6 run /scripts/scenarios/smoke-test.js",
+    "perf:load": "docker compose -f docker-compose.dev.yml --profile perf run --rm k6 run /scripts/scenarios/load-test.js",
+    "perf:stress": "docker compose -f docker-compose.dev.yml --profile perf run --rm k6 run /scripts/scenarios/stress-test.js",
+    "perf:soak": "docker compose -f docker-compose.dev.yml --profile perf run --rm k6 run /scripts/scenarios/soak-test.js"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",
