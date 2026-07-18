@@ -1,4 +1,4 @@
-require('dotenv').config();
+require('./config/env');
 const express = require('express');
 const cors = require('cors');
 
@@ -30,31 +30,33 @@ app.use((err, req, res, _next) => {
   res.status(500).json({ error: 'Internal server error' });
 });
 
-const preferredPort = Number(process.env.PORT) || 3000;
-const portsToTry = [preferredPort, 3001, 3004];
-let currentPortIndex = 0;
-
-const startServer = () => {
-  const port = portsToTry[currentPortIndex];
-  const server = app.listen(port, () => {
-    console.log(`Server running on port ${port}`);
-  });
-
-  server.on('error', (error) => {
-    if (error.code === 'EADDRINUSE' && currentPortIndex < portsToTry.length - 1) {
-      currentPortIndex += 1;
-      console.warn(`Port ${port} is in use, trying ${portsToTry[currentPortIndex]}...`);
-      if (server.listening) {
-        server.close();
-      }
-      startServer();
-    } else {
-      console.error(error);
-      process.exit(1);
-    }
-  });
-};
-
-startServer();
-
 module.exports = app;
+
+if (require.main === module) {
+  const preferredPort = Number(process.env.PORT) || 3000;
+  const portsToTry = [preferredPort, 3001, 3004];
+  let currentPortIndex = 0;
+
+  const startServer = () => {
+    const port = portsToTry[currentPortIndex];
+    const server = app.listen(port, () => {
+      console.log(`Server running on port ${port}`);
+    });
+
+    server.on('error', (error) => {
+      if (error.code === 'EADDRINUSE' && currentPortIndex < portsToTry.length - 1) {
+        currentPortIndex += 1;
+        console.warn(`Port ${port} is in use, trying ${portsToTry[currentPortIndex]}...`);
+        if (server.listening) {
+          server.close();
+        }
+        startServer();
+      } else {
+        console.error(error);
+        process.exit(1);
+      }
+    });
+  };
+
+  startServer();
+}

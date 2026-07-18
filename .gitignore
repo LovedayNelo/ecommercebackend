@@ -1,4 +1,7 @@
 node_modules/
 data/
 .env
-server.log
+.env.development
+.env.staging
+*.log
+.DS_Store

@@ -4,9 +4,13 @@
   "description": "Online store backend with products, cart, orders, and payment integration",
   "main": "src/index.js",
   "scripts": {
-    "start": "node src/index.js",
-    "dev": "node --watch src/index.js",
-    "seed": "node src/seed.js"
+    "start": "NODE_ENV=production node src/index.js",
+    "dev": "NODE_ENV=development node --watch src/index.js",
+    "staging": "NODE_ENV=staging node src/index.js",
+    "seed": "NODE_ENV=development node src/seed.js",
+    "seed:staging": "NODE_ENV=staging node src/seed.js",
+    "test": "mocha test/**/*.test.js --exit",
+    "test:watch": "mocha test/**/*.test.js --watch"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",
@@ -18,5 +22,9 @@
     "jsonwebtoken": "^9.0.2",
     "stripe": "^17.5.0",
     "uuid": "^11.0.3"
+  },
+  "devDependencies": {
+    "mocha": "^11.7.6",
+    "supertest": "^7.2.2"
   }
 }

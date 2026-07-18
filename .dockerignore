@@ -1,0 +1,9 @@
+node_modules/
+data/
+.env
+.env.dev
+.env.staging
+.git/
+.gitignore
+*.log
+test/
